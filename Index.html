@@ -1,0 +1,114 @@
+Got it — your repo is l_count. That changes the URLs. Here is the exact path, step by step, no guessing.
+
+Step 1 — Open this link on your phone
+
+```text
+https://github.com/Ycameathekraken/l_count/new/main
+```
+
+Because your repo now has a commit, this link will not 404. It opens the file editor directly.
+
+Step 2 — Name the file
+
+In the "Name your file..." box, type exactly:
+
+```text
+index.html
+```
+
+Step 3 — Paste the code
+
+Tap the big text area and paste this:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Louise Riofrio · Live Countdown</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{height:100%;width:100%;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none}
+    body{display:flex;align-items:center;justify-content:center;font-family:"Courier New",Courier,"Lucida Console",monospace;color:#39FF14;background:#000}
+    #display{text-align:center;width:100%;padding:0 4vw;line-height:1.1;color:#39FF14;font-weight:bold;letter-spacing:.04em;word-break:break-word;overflow-wrap:break-word;text-shadow:0 0 10px rgba(57,255,20,.6),0 0 30px rgba(57,255,20,.35),0 0 60px rgba(57,255,20,.15)}
+    #display.countdown{font-size:clamp(4rem,22vw,12rem);letter-spacing:.06em}
+    #display.word{font-size:clamp(2.2rem,11vw,6.5rem);text-transform:uppercase;max-width:92vw;margin:0 auto}
+    #display.live{font-size:clamp(2.2rem,10vw,5.5rem);line-height:1.4}
+    #display.live .sub{display:block;font-size:clamp(1rem,4.2vw,2.2rem);letter-spacing:.12em;margin-top:.8em}
+  </style>
+</head>
+<body>
+<div id="display" class="word">COUNTDOWN STARTS SOON</div>
+<script>
+(function(){
+"use strict";
+var EVENT=Date.UTC(2026,11,16,21,0,0,0);
+function s(m){return EVENT-m*60000}
+var SEQ=[
+{startMs:s(10),words:["IS.","THERE","A","BLACK","HOLE","AT","THE","CENTER","OF","OUR","PLANET?"]},
+{startMs:s(20),words:["LOUISE","RIOFRIO","TODAY","AT","3","P.M."]},
+{startMs:s(30),words:["VOLCANOES","AND","BLACK","HOLES","WHAT","IS","THE","CONNECTION?"]},
+{startMs:s(40),words:["WHAT","LIES","BENEATH","THE","SURFACE","OF","OUR","WORLD?"]},
+{startMs:s(1),words:["LOUISE","RIOFRIO","LIVE","ON","X","AT","3","P.M."]}
+];
+SEQ.forEach(function(q){q.endMs=q.startMs+q.words.length*1000});
+SEQ.sort(function(a,b){return a.startMs-b.startMs});
+var el=document.getElementById("display"),lt=null,lx=null;
+function r(t,x,live){
+if(t===lt&&x===lx)return;lt=t;lx=x;el.className=t;el.textContent="";
+if(live){var a=document.createElement("span");a.textContent="LIVE NOW";
+var b=document.createElement("span");b.className="sub";b.textContent="LOUISE RIOFRIO · ON X";
+el.appendChild(a);el.appendChild(b);}else{el.textContent=x;}
+}
+function f(sec){if(sec<0)sec=0;return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function u(){
+var n=Date.now(),rms=EVENT-n;
+if(rms<=0){r("live",null,true);return}
+if(rms>2700000){r("word","COUNTDOWN STARTS SOON",false);return}
+for(var i=0;i<SEQ.length;i++){var q=SEQ[i];
+if(n>=q.startMs&&n<q.endMs){var k=Math.floor((n-q.startMs)/1000);
+if(k<0)k=0;if(k>=q.words.length)k=q.words.length-1;
+r("word",q.words[k],false);return}}
+r("countdown",f(Math.floor(rms/1000)),false);
+}
+var last=0;
+function loop(ts){if(ts-last>=80){last=ts;u()}requestAnimationFrame(loop)}
+if(typeof requestAnimationFrame==="function")requestAnimationFrame(loop);
+setInterval(u,250);u();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)u()});
+})();
+</script>
+</body>
+</html>
+```
+
+Step 4 — Commit
+
+Scroll to the bottom. Tap the green Commit changes button. Confirm if it asks.
+
+Step 5 — Turn on Pages
+
+Open this link:
+
+```text
+https://github.com/Ycameathekraken/l_count/settings/pages
+```
+
+Tap Source → Deploy from a branch.
+Tap Branch → main.
+Leave folder as / (root).
+Tap Save.
+
+Step 6 — Your link
+
+Wait about 60 seconds, then refresh that settings page. You'll see:
+
+```text
+https://ycameathekraken.github.io/l_count/
+```
+
+That's the link you paste into your X post.
+
+If any step doesn't look right, screenshot it and tell me the step number — I'll fix that exact screen.
